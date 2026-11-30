@@ -9,8 +9,8 @@
 
 Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (lịch sử commit là bằng chứng thời điểm viết). Không sửa phần này sau khi có kết quả.
 
-- Tham số tôi nghĩ giảm công sửa nhiều nhất: ...
-- Vì sao (nhìn ảnh BEV tập A: box thừa nhiều hay box sót nhiều?): ...
+- Tham số tôi nghĩ giảm công sửa nhiều nhất: `score_thr` (tăng từ `0.1` lên `0.5`)
+- Vì sao (nhìn ảnh BEV tập A: box thừa nhiều hay box sót nhiều?): Box thừa nhiều hơn box sót (16 xóa so với 2 thêm). Trên ảnh tập A, các hộp thừa chủ yếu nằm ở bụi cây, hàng rào và đôi khi trên mặt đường không có vật cản nhưng mô hình vẫn nhận nhầm thành xe. Tăng `score_thr` lên 0.5 kỳ vọng sẽ lọc bỏ các hộp nhận nhầm có độ tin cậy thấp, tránh đánh nhầm mặt đường hay cảnh vật xung quanh thành xe.
 
 ## 2. Tập A: sửa tay và tune
 
